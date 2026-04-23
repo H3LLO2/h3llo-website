@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Card — base</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: var(--font-sans); }
+  .card {
+    box-sizing: border-box;
+    width: 700px;
+    padding: 28px 32px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .card.dark { background: var(--bg-inverse); color: var(--fg-inverse); }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .grid { display: grid; gap: 14px; }
+  .swatch {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 10px 12px;
+    min-height: 84px;
+    font-family: var(--font-mono);
+    font-size: 10px; line-height: 1.2;
+  }
+  .swatch .name { font-family: var(--font-sans); font-weight: 500; font-size: 12px; letter-spacing: -0.01em; }
+  .swatch .hex { opacity: 0.65; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+</style>
+</head>
+<body>
+<div class="card"></div>
+</body></html>

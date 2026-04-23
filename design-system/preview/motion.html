@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Motion</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html,body{margin:0;background:#fff;font-family:var(--font-sans);color:#0a0a0a}
+.card{box-sizing:border-box;width:700px;padding:24px 32px}
+.tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tok{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
+.tok .k{font-family:var(--font-mono);font-size:12px;color:#0a0a0a}
+.tok .v{font-family:var(--font-mono);font-size:10px;color:var(--fg-dim);margin-top:3px}
+.tok .desc{font-size:12px;color:rgba(10,10,10,0.65);margin-top:6px;line-height:1.4}
+</style></head><body><div class="card">
+<div class="tag">Motion tokens · calm, no bounce</div>
+<div class="grid">
+  <div class="tok"><div class="k">--dur-instant</div><div class="v">120ms</div><div class="desc">Micro-feedback, press states.</div></div>
+  <div class="tok"><div class="k">--dur-fast</div><div class="v">200ms</div><div class="desc">Hover color/opacity swaps.</div></div>
+  <div class="tok"><div class="k">--dur-base</div><div class="v">320ms · ease-in-out</div><div class="desc">Scroll-condense · phase-word crossfade (250ms).</div></div>
+  <div class="tok"><div class="k">--dur-slow</div><div class="v">600ms · ease-standard</div><div class="desc">Reveal-on-scroll entrance.</div></div>
+  <div class="tok"><div class="k">--ease-standard</div><div class="v">cubic-bezier(.22, 1, .36, 1)</div><div class="desc">Primary easing for all entrance motion.</div></div>
+</div>
+</div></body></html>

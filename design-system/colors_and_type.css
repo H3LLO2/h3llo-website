@@ -1,0 +1,264 @@
+/* ============================================================
+   H3LLO Design System — Colors & Type
+   Source: design-system-handoff/ (BRIEF.md + 01-06, 26-*.md)
+   Locked decisions applied: #2 #5 #6 #8 #10 #14 #15 #16 #17 #19 #20
+   ============================================================ */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic; font-weight: 400; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal; font-weight: 500; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal; font-weight: 600; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic; font-weight: 700; font-display: swap;
+  src: url("./fonts/instrument-sans-latin-700-italic.woff2") format("woff2");
+}
+
+/* JetBrains Mono — should be self-hosted for production (privacy + no external dep).
+   woff2 files not yet in fonts/ — CDN fallback until supplied. See README substitution flag. */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-alt: #fafafa;
+  --bg-inverse: #0a0a0a;
+  --bg-inverse-deep: #050505;
+  --bg-inverse-mid: #0e0e0e;
+
+  /* Foreground */
+  --fg: #0a0a0a;
+  --fg-muted: rgba(10,10,10,0.65);
+  --fg-dim: rgba(10,10,10,0.45);
+  --fg-faint: rgba(10,10,10,0.30);
+
+  --fg-inverse: #fafafa;
+  --fg-inverse-muted: rgba(250,250,250,0.65);
+  --fg-inverse-dim: rgba(250,250,250,0.45);
+  --fg-inverse-faint: rgba(250,250,250,0.30);
+
+  /* Neutrals */
+  --neutral-300: #e5e5e5;
+  --neutral-400: #bcbcbc;
+  --neutral-500: #8a8a8a;
+  --neutral-600: #666666;
+
+  /* Borders */
+  --border: #e5e5e5;
+  --border-soft: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.15);
+  --border-inverse: rgba(255,255,255,0.08);
+  --border-inverse-soft: rgba(255,255,255,0.06);
+  --border-inverse-strong: rgba(255,255,255,0.15);
+
+  /* Accent — Tangerine.
+     Three allowed uses (LOCKED):
+       1. Phase-indicator / slash / progress bar
+       2. Focus ring (:focus-visible)
+       3. Hero emphasis word (<em> in display headlines)
+     CTA is NOT an accent use. */
+  --accent: #F97316;
+  --accent-fg: #0A0A0A;
+  --accent-on-dark: #F97316;
+  --accent-on-light-hover: #EA580C;
+  --accent-tint-10:  #fef3ea;
+  --accent-tint-25:  #fddcbf;
+  --accent-tint-50:  #fcb98a;
+  --accent-tint-75:  #fa9650;
+  --accent-shade-75: #8a3e0c;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-pop:  0 20px 50px -10px rgba(0,0,0,0.18);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 140px;
+
+  /* Motion — locked 4-token scale */
+  --dur-instant: 120ms;
+  --dur-fast:    200ms;
+  --dur-base:    320ms;   /* scroll-condense */
+  --dur-slow:    600ms;   /* reveal-on-scroll entrance */
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-linear: linear;
+
+  /* Locked crossfade timing */
+  --phase-crossfade: 250ms;
+
+  /* Blur */
+  --blur-nav: 18px;
+  --blur-mega: 24px;
+  --blur-header: 14px;
+
+  /* Fluid type */
+  --fs-display:   clamp(48px, 7.5vw, 96px);
+  --fs-h1:        clamp(40px, 5.5vw, 68px);
+  --fs-h2:        clamp(32px, 4vw, 48px);
+  --fs-h3:        clamp(24px, 2.4vw, 32px);
+  --fs-h4:        20px;
+  --fs-body-lg:   17px;
+  --fs-body:      15px;
+  --fs-body-sm:   14px;
+  --fs-meta:      13px;
+  --fs-eyebrow:   12px;
+  --fs-caption:   11px;
+  --fs-micro:     10px;
+
+  /* Families — Instrument Sans + JetBrains Mono only. No serif. */
+  --font-sans: "Instrument Sans", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: var(--font-sans);
+
+  /* Breakpoints (ref only — use in @media queries as literals) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+}
+
+/* ---------- Base ---------- */
+html { color-scheme: light dark; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global focus ring — Tangerine, every interactive element */
+*:focus { outline: none; }
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Semantic type */
+.h-display, h1.display {
+  font-family: var(--font-sans);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--fg);
+}
+.h-display em, h1.display em { color: var(--accent); font-style: normal; font-weight: 500; }
+
+h1, .h1 { font-family: var(--font-sans); font-size: var(--fs-h1); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+h2, .h2 { font-family: var(--font-sans); font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; line-height: 1.08; }
+h3, .h3 { font-family: var(--font-sans); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+h4, .h4 { font-family: var(--font-sans); font-size: var(--fs-h4); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+
+p, .body { font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--fg-muted); }
+.body-lg { font-size: var(--fs-body-lg); line-height: 1.55; color: var(--fg-muted); }
+
+.eyebrow, .meta-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  font-weight: 400;
+}
+.eyebrow.accent { color: var(--accent); }
+
+em.accent, .accent-word { color: var(--accent); font-style: normal; font-weight: inherit; }
+
+code, .code, .mono { font-family: var(--font-mono); font-size: var(--fs-meta); }
+
+hr.rule { border: none; height: 1px; background: var(--border); margin: var(--space-6) 0; }
+
+/* Selection — Tangerine bg, black text */
+::selection { background: var(--accent); color: var(--accent-fg); }
+.surface-dark ::selection { background: var(--accent); color: var(--accent-fg); }
+
+/* ---------- Containers (3-tier, locked) ---------- */
+.h3-container,
+.h3-container-lg { max-width: 1280px; margin: 0 auto; padding: 0 48px; }   /* hero, header, footer, phase markers */
+.h3-container-md { max-width: 1024px; margin: 0 auto; padding: 0 48px; }   /* body sections, service + case grids */
+.h3-container-sm { max-width: 672px;  margin: 0 auto; padding: 0 24px; }   /* blog prose, long-form text */
+
+/* ---------- Reveal-on-scroll (IntersectionObserver-driven) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity   var(--dur-slow) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-standard);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Skeleton / loading states ---------- */
+@keyframes h3-skel-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+.skel {
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  animation: h3-skel-pulse var(--dur-slow) ease-in-out infinite;
+}
+.skel-line    { height: 12px; width: 100%; }
+.skel-line-sm { height: 10px; width: 60%; }
+.skel-title   { height: 28px; width: 70%; }
+.skel-block   { height: 180px; width: 100%; }
+.surface-dark .skel { background: var(--border-inverse-strong); }
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+}
+
+/* ---------- Dark section helpers ---------- */
+.surface-dark { background: var(--bg-inverse); color: var(--fg-inverse); }
+.surface-dark p { color: var(--fg-inverse-muted); }
+.surface-dark .eyebrow { color: var(--fg-inverse-dim); }
+.surface-dark .eyebrow.accent { color: var(--accent); }

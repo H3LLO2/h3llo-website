@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Radii & Shadows</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html,body{margin:0;background:#fafafa;font-family:var(--font-sans);color:#0a0a0a}
+.card{box-sizing:border-box;width:700px;padding:28px 32px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.group{display:flex;flex-direction:column;gap:10px}
+.tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:6px}
+.row{display:flex;gap:12px;align-items:flex-end}
+.b{width:60px;height:60px;background:#fff;border:1px solid var(--border)}
+.b.sm{border-radius:0.25rem}.b.md{border-radius:0.5rem}.b.lg{border-radius:0.75rem}.b.pill{border-radius:999px;width:86px;height:38px}
+.lab{font-family:var(--font-mono);font-size:10px;color:var(--fg-dim);margin-top:6px;display:block}
+.sh{width:120px;height:70px;background:#fff;border-radius:0.25rem;border:1px solid var(--border)}
+.sh.card{box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+.sh.pop{box-shadow:0 20px 50px -10px rgba(0,0,0,0.18)}
+</style></head><body><div class="card">
+<div class="group"><div class="tag">Radii · hairlines only</div>
+  <div class="row">
+    <div><div class="b sm"></div><span class="lab">sm · 4px</span></div>
+    <div><div class="b md"></div><span class="lab">md · 8px</span></div>
+    <div><div class="b lg"></div><span class="lab">lg · 12px</span></div>
+    <div><div class="b pill"></div><span class="lab">pill · 999</span></div>
+  </div>
+</div>
+<div class="group"><div class="tag">Shadows · only two</div>
+  <div class="row" style="gap:24px">
+    <div><div class="sh card"></div><span class="lab">card · hover</span></div>
+    <div><div class="sh pop"></div><span class="lab">pop · overlay</span></div>
+  </div>
+</div>
+</div></body></html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Surfaces — Black & White</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-sans)}
+  .card{box-sizing:border-box;width:700px;padding:0;display:flex}
+  .half{flex:1;padding:28px 32px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+  .light{background:#fff;color:#0a0a0a;border:1px solid var(--border)}
+  .dark{background:#0a0a0a;color:#fafafa}
+  .name{font-weight:600;font-size:18px;letter-spacing:-0.02em}
+  .hex{font-family:var(--font-mono);font-size:12px;opacity:0.7;margin-top:2px}
+  .role{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.55}
+</style></head><body><div class="card">
+<div class="half light"><div><div class="role">Light surface</div><div class="name" style="margin-top:10px">White</div><div class="hex">#FFFFFF · --bg</div></div><div class="hex">fg #0A0A0A · muted 65%</div></div>
+<div class="half dark"><div><div class="role">Dark surface</div><div class="name" style="margin-top:10px">Near-Black</div><div class="hex">#0A0A0A · --bg-inverse</div></div><div class="hex">fg #FAFAFA · muted 65%</div></div>
+</div></body></html>

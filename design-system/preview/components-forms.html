@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Form inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html,body{margin:0;background:#fff;font-family:var(--font-sans);color:#0a0a0a}
+.card{box-sizing:border-box;width:700px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.lab{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-dim)}
+.input{font-family:var(--font-sans);font-size:14px;padding:11px 14px;border:1px solid var(--border);background:#fff;color:#0a0a0a;border-radius:var(--radius-sm);outline:none}
+.input:focus{border-color:#0a0a0a}
+.input.filled{border-color:#0a0a0a}
+textarea.input{resize:none;min-height:70px;font-family:var(--font-sans);line-height:1.5}
+.checkbox{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,10,10,0.85)}
+.cb{width:16px;height:16px;border:1.5px solid #0a0a0a;border-radius:3px;display:inline-block;position:relative}
+.cb.on{background:#0a0a0a}
+.cb.on::after{content:"✓";color:#fafafa;font-size:11px;position:absolute;left:2px;top:-2px}
+</style></head><body><div class="card">
+<div class="field"><label class="lab">Navn</label><input class="input" placeholder="Lasse Koertsen"></div>
+<div class="field"><label class="lab">Email</label><input class="input filled" value="lasse@h3llo.dk"></div>
+<div class="field" style="grid-column:1/-1"><label class="lab">Beskriv din udfordring</label><textarea class="input" placeholder="Vi bruger 20 timer om ugen på…"></textarea></div>
+<div class="checkbox"><span class="cb on"></span>Jeg vil gerne have en analyse</div>
+<div class="checkbox"><span class="cb"></span>Send mig også cases</div>
+</div></body></html>

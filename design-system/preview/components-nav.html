@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Nav V6 — rest</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html,body{margin:0;background:#fff;font-family:var(--font-sans)}
+.card{box-sizing:border-box;width:700px;height:200px;position:relative;overflow:hidden;background:#0a0a10;background-image:radial-gradient(ellipse at 80% 0%,rgba(249,115,22,0.22) 0%,transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(90,90,180,0.15) 0%,transparent 55%)}
+.bar{position:absolute;top:0;left:0;right:0;padding:16px 24px;background:rgba(10,10,16,0.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;color:#fafafa}
+.left{display:flex;align-items:baseline;gap:0.5em}
+.mark{font-weight:700;font-size:17px;letter-spacing:-0.01em}
+.phase{font-weight:400;font-size:13px;color:rgba(250,250,250,0.55)}
+.mid{display:flex;gap:22px;font-size:13px;color:rgba(250,250,250,0.85)}
+.right{display:flex;gap:12px;align-items:center;font-size:13px}
+.ghost{color:rgba(250,250,250,0.85)}
+.cta{background:#fafafa;color:#0a0a0a;padding:7px 13px;border-radius:0.25rem;font-weight:500}
+.cta.accent{background:var(--accent);color:#0a0a0a}
+.prog{position:absolute;top:52px;left:0;right:0;height:1px;background:rgba(255,255,255,0.06)}
+.prog::after{content:"";display:block;height:100%;width:38%;background:var(--accent)}
+.body{position:absolute;bottom:24px;left:28px;right:28px;color:#fafafa;font-size:26px;font-weight:500;letter-spacing:-0.025em;line-height:1.1;max-width:80%}
+.body em{color:var(--accent);font-style:normal}
+</style></head><body><div class="card">
+<div class="bar">
+  <div class="left"><span class="mark">H3LLO</span><span class="phase">Software</span></div>
+  <div class="mid"><span>Services</span><span>Cases</span><span>Om</span></div>
+  <div class="right"><span class="ghost">Få en analyse</span><span class="cta accent">Book et møde</span></div>
+</div>
+<div class="prog"></div>
+<div class="body">Vi bygger <em>custom software</em> der holder i produktion.</div>
+</div></body></html>

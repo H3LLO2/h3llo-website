@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>H3LLO — Website UI kit</title>
+<link rel="stylesheet" href="kit.css" />
+<style>
+  /* Reference-sheet chrome (not part of the kit) */
+  .ref-page { background: #f5f5f4; color: #0a0a0a; padding: 40px 0 80px; min-height: 100vh; }
+  .ref-container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .ref-head { padding: 16px 0 40px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 48px; }
+  .ref-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .ref-title { font-size: 34px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin: 10px 0 0; }
+  .ref-sub { font-size: 14px; color: rgba(0,0,0,0.55); margin: 14px 0 0; max-width: 64ch; line-height: 1.55; }
+
+  .ref-section { margin-top: 56px; }
+  .ref-sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .ref-sec-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin: 0; }
+  .ref-sec-source { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: rgba(0,0,0,0.35); }
+
+  .ref-frame {
+    background: var(--bg); border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .ref-frame.tall { min-height: 420px; }
+  .ref-frame .h3-hero { padding: 80px 0 60px; }
+
+  .ref-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ref-note { font-size: 12px; color: rgba(0,0,0,0.5); margin-top: 10px; font-family: var(--font-mono); letter-spacing: 0.04em; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="PhaseMarker.jsx"></script>
+<script type="text/babel" src="CaseCard.jsx"></script>
+<script type="text/babel" src="ServiceGrid.jsx"></script>
+<script type="text/babel" src="LogoStrip.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+
+<script type="text/babel">
+const noop = () => {};
+
+const Section = ({title, source, children}) => (
+  <section className="ref-section">
+    <div className="ref-sec-head">
+      <h2 className="ref-sec-title">{title}</h2>
+      {source && <span className="ref-sec-source">{source}</span>}
+    </div>
+    {children}
+  </section>
+);
+
+const Kit = () => (
+  <div className="ref-page">
+    <div className="ref-container">
+      <header className="ref-head">
+        <div className="ref-kicker">UI KIT · WEBSITE</div>
+        <h1 className="ref-title">H3LLO — Website components</h1>
+        <p className="ref-sub">
+          Component reference for the H3LLO marketing site. Atoms and molecules only — site assembly comes later.
+          Every element below is locked by the handoff specs.
+        </p>
+      </header>
+
+      <Section title="Header · Nav V6" source="04-nav-v6.md">
+        <div className="ref-frame">
+          <Header phase="Software" onNav={noop} route="/" />
+          <div style={{height: 40}} />
+        </div>
+        <div className="ref-note">Transparent-blur bar, condenses on scroll, mega-menu on Services hover.</div>
+      </Section>
+
+      <Section title="Hero" source="hero pattern">
+        <div className="ref-frame">
+          <Hero onNav={noop} />
+        </div>
+        <div className="ref-note">Eyebrow · display headline with Tangerine emphasis · sub · primary + ghost CTAs.</div>
+      </Section>
+
+      <Section title="Phase markers" source="3-phase narrative · Audit / Software / Agentic AI">
+        <div className="ref-frame">
+          <PhaseMarker index={1} label="Audit" body="Vi finder skjulte spild i din forretning — før vi bygger noget." />
+          <PhaseMarker index={2} label="Software" body="Skræddersyet software bygget på dine data og processer. Leveret i dage, ikke måneder." />
+          <PhaseMarker index={3} label="Agentic AI" body="Autonome agenter der udfører opgaver i virksomheden. Ikke chatbots — arbejde der sker." />
+        </div>
+      </Section>
+
+      <Section title="Case cards" source="monochrome · factual framing">
+        <div className="ref-frame" style={{padding: 32}}>
+          <div className="h3-case-grid">
+            <CaseCard
+              tag="9 DAGE · AO JOHANSEN"
+              title={<>DRS Buffer <em>for AO Johansen</em></>}
+              body="Lagerstyring-system leveret i produktion."
+              onClick={noop}
+            />
+            <CaseCard
+              tag="12 DAGE · JYLLANDS-POSTEN"
+              title={<>JP Vagtplan</>}
+              body="Redaktionel vagtplanlægning for 80+ medarbejdere."
+              onClick={noop}
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Service grid" source="09-services-taxonomy.md">
+        <div className="ref-frame">
+          <ServiceGrid />
+        </div>
+      </Section>
+
+      <Section title="Logo strip" source="26-logo-rendering-policy.md">
+        <div className="ref-frame">
+          <LogoStrip />
+        </div>
+        <div className="ref-note">Placeholder text marks — swap for real SVG logos when available.</div>
+      </Section>
+
+      <Section title="Footer" source="minimal · typography-only">
+        <div className="ref-frame">
+          <Footer onNav={noop} />
+        </div>
+      </Section>
+    </div>
+  </div>
+);
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Kit />);
+</script>
+</body>
+</html>
